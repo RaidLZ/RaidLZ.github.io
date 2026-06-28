@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raed Lazreg — AI Engineer</title>
+<meta name="description" content="Raed Lazreg (RaidLZ) — AI Engineer building production multi-agent systems, real-time voice agents, and RAG pipelines with LangGraph, MCP and LiveKit.">
+<style>
+  :root{
+    --ink:#0B0E13;
+    --ink-2:#10141B;
+    --ink-3:#161C25;
+    --line:#222A35;
+    --line-2:#2E3845;
+    --text:#E7EAEE;
+    --muted:#8C97A4;
+    --muted-2:#5C6673;
+    --amber:#F4B740;
+    --amber-deep:#C98A1E;
+    --amber-dim:rgba(244,183,64,.12);
+    --amber-line:rgba(244,183,64,.34);
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw:1080px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* faint engineering-sheet grid */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(to right,rgba(140,151,164,.045) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(140,151,164,.045) 1px,transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+    z-index:0;
+    mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 120% 90% at 50% 0%,#000 35%,transparent 80%);
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--amber);color:#1a1205}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:rgba(11,14,19,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--mono);font-size:.875rem;letter-spacing:.01em;color:var(--muted)}
+  .brand b{color:var(--text);font-weight:600}
+  .brand .amb{color:var(--amber)}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{
+    font-family:var(--mono);font-size:.8125rem;color:var(--muted);
+    padding:7px 11px;border-radius:7px;transition:color .2s var(--ease),background .2s var(--ease);
+  }
+  .nav-links a:hover{color:var(--text);background:var(--ink-3)}
+  .nav-cta{
+    font-family:var(--mono);font-size:.8125rem;color:var(--amber)!important;
+    border:1px solid var(--amber-line);
+  }
+  .nav-cta:hover{background:var(--amber-dim)!important;color:var(--amber)!important}
+  .nav-toggle{display:none}
+  @media(max-width:760px){
+    .nav-links{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(48px,9vw,104px) 0 clamp(40px,7vw,80px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero-status{
+    font-family:var(--mono);font-size:.8125rem;color:var(--muted);
+    display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;
+    border:1px solid var(--line);border-radius:100px;padding:6px 14px;background:var(--ink-2);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 var(--amber);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,183,64,.5)}70%{box-shadow:0 0 0 7px rgba(244,183,64,0)}100%{box-shadow:0 0 0 0 rgba(244,183,64,0)}}
+  h1{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(2.6rem,7vw,4.6rem);
+    line-height:.98;
+    letter-spacing:-.03em;
+    margin:0 0 18px;
+    text-wrap:balance;
+  }
+  h1 .lz{color:var(--amber)}
+  .role{
+    font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.15rem);color:var(--text);
+    margin:0 0 8px;letter-spacing:-.01em;
+  }
+  .typeline{font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.15rem);color:var(--muted);min-height:1.6em;margin:0 0 26px}
+  .typeline .out{color:var(--amber)}
+  .caret{display:inline-block;width:9px;height:1.05em;background:var(--amber);margin-left:2px;transform:translateY(2px);animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lede{color:var(--muted);max-width:46ch;font-size:1.02rem;margin:0 0 30px}
+  .lede b{color:var(--text);font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    font-family:var(--mono);font-size:.875rem;
+    display:inline-flex;align-items:center;gap:9px;
+    padding:12px 18px;border-radius:9px;border:1px solid var(--line-2);
+    color:var(--text);background:var(--ink-2);
+    transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--muted)}
+  .btn svg{width:16px;height:16px}
+  .btn.primary{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:600}
+  .btn.primary:hover{background:#ffc857;box-shadow:0 8px 30px -8px rgba(244,183,64,.5)}
+
+  /* graph panel */
+  .graph-panel{
+    position:relative;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,var(--ink-2),var(--ink));
+    aspect-ratio:1/.92;min-height:300px;overflow:hidden;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.8);
+  }
+  .graph-panel::after{
+    content:"agent_graph.py";position:absolute;left:14px;top:11px;
+    font-family:var(--mono);font-size:.72rem;color:var(--muted-2);letter-spacing:.02em;z-index:3;
+  }
+  .graph-dots{position:absolute;right:13px;top:13px;display:flex;gap:6px;z-index:3}
+  .graph-dots i{width:9px;height:9px;border-radius:50%;background:var(--line-2);display:block}
+  .graph-dots i:nth-child(3){background:var(--amber)}
+  canvas{display:block;width:100%;height:100%}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .graph-panel{order:-1;max-width:440px}
+  }
+
+  /* ---------- section frame ---------- */
+  section.block{border-top:1px solid var(--line);padding:clamp(54px,8vw,90px) 0}
+  .eyebrow{
+    font-family:var(--mono);font-size:.8125rem;color:var(--amber);
+    letter-spacing:.04em;margin:0 0 14px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber-line)}
+  h2{
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(1.6rem,4vw,2.5rem);letter-spacing:-.025em;
+    margin:0 0 8px;text-wrap:balance;line-height:1.05;
+  }
+  .sec-sub{color:var(--muted);max-width:60ch;margin:0 0 38px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+  .about-grid p{color:var(--muted);font-size:1.06rem;margin:0 0 18px}
+  .about-grid p b{color:var(--text);font-weight:600}
+  .facts{display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);align-self:start}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:.9rem}
+  .fact:last-child{border-bottom:0}
+  .fact .k{font-family:var(--mono);color:var(--muted-2);font-size:.8rem}
+  .fact .v{font-family:var(--mono);color:var(--text);text-align:right}
+  .fact .v .amb{color:var(--amber)}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:30px}}
+
+  /* ---------- experience ---------- */
+  .tl{position:relative;margin-top:8px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line-2)}
+  .xp{position:relative;padding:0 0 38px 38px}
+  .xp:last-child{padding-bottom:0}
+  .xp::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--amber);box-shadow:0 0 0 4px var(--ink)}
+  .xp .row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  .xp h3{font-family:var(--mono);font-size:1.18rem;margin:0;letter-spacing:-.01em}
+  .xp .co{color:var(--amber);font-family:var(--mono);font-size:.95rem}
+  .xp .when{font-family:var(--mono);font-size:.82rem;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .xp ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .xp li{position:relative;padding-left:20px;color:var(--muted);font-size:.99rem}
+  .xp li::before{content:"→";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
+  .xp li b{color:var(--text);font-weight:600}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:14px;background:var(--ink-2);
+    padding:24px;display:flex;flex-direction:column;gap:13px;overflow:hidden;
+    transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease);
+  }
+  .card::before{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;background:linear-gradient(135deg,var(--amber-line),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .25s var(--ease)}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-2);background:var(--ink-3)}
+  .card:hover::before{opacity:1}
+  .card .ctop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .tag{font-family:var(--mono);font-size:.72rem;padding:4px 9px;border-radius:6px;border:1px solid var(--line-2);color:var(--muted)}
+  .tag.gold{color:var(--amber);border-color:var(--amber-line);background:var(--amber-dim)}
+  .card h3{font-family:var(--mono);font-size:1.12rem;margin:0;letter-spacing:-.01em;line-height:1.25}
+  .card p{color:var(--muted);font-size:.94rem;margin:0;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:.72rem;color:var(--muted);padding:3px 8px;border-radius:5px;background:var(--ink);border:1px solid var(--line)}
+  .clink{font-family:var(--mono);font-size:.8rem;color:var(--amber);display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+  .clink svg{width:13px;height:13px}
+  .clink.dim{color:var(--muted-2)}
+  @media(max-width:680px){.proj-grid{grid-template-columns:1fr}}
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skblock{border:1px solid var(--line);border-radius:14px;background:var(--ink-2);padding:22px}
+  .skblock h3{font-family:var(--mono);font-size:.86rem;color:var(--amber);margin:0 0 15px;letter-spacing:.02em}
+  .skblock h3 span{color:var(--muted-2)}
+  .skchips{display:flex;flex-wrap:wrap;gap:8px}
+  .sk{font-family:var(--mono);font-size:.82rem;color:var(--text);padding:6px 11px;border-radius:7px;background:var(--ink);border:1px solid var(--line);transition:border-color .2s var(--ease),color .2s var(--ease)}
+  .sk:hover{border-color:var(--amber-line);color:var(--amber)}
+  @media(max-width:680px){.skills{grid-template-columns:1fr}}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .edu{border:1px solid var(--line);border-radius:14px;background:var(--ink-2);padding:22px;display:flex;flex-direction:column;gap:6px}
+  .edu .when{font-family:var(--mono);font-size:.78rem;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .edu h3{font-size:1.04rem;margin:2px 0 0;font-family:var(--mono);letter-spacing:-.01em}
+  .edu .sub{color:var(--muted);font-size:.92rem}
+  .edu .meta{margin-top:auto;font-family:var(--mono);font-size:.76rem;color:var(--amber)}
+  @media(max-width:680px){.edu-grid{grid-template-columns:1fr}}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:left}
+  .contact h2{font-size:clamp(2rem,6vw,3.4rem)}
+  .contact .lede{font-size:1.08rem;max-width:52ch}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+  .term{
+    font-family:var(--mono);font-size:.86rem;color:var(--muted);
+    border:1px solid var(--line);border-radius:12px;background:var(--ink-2);
+    padding:16px 18px;margin:34px 0 0;max-width:540px;
+  }
+  .term .p{color:var(--amber)}
+  .term .c{color:var(--text)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:30px 0;margin-top:10px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.8rem;color:var(--muted-2)}
+  .foot-in a{color:var(--muted);transition:color .2s}
+  .foot-in a:hover{color:var(--amber)}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .dot,.caret{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">raed@<b>RaidLZ</b><span class="amb">:</span>~$</div>
+    <nav class="nav-links">
+      <a href="#about">~/about</a>
+      <a href="#experience">~/experience</a>
+      <a href="#projects">~/projects</a>
+      <a href="#skills">~/skills</a>
+      <a href="#contact">~/contact</a>
+      <a class="nav-cta" href="https://github.com/RaidLZ" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-status"><span class="dot"></span> Available · AI Engineer @ Quicktext</span>
+      <h1>Raed<br><span class="lz">Lazreg</span></h1>
+      <p class="role">AI Engineer · LLM &amp; Agentic Systems</p>
+      <p class="typeline">I ship <span class="out" id="type"></span><span class="caret" id="caret"></span></p>
+      <p class="lede">I build <b>production multi-agent architectures</b> and <b>real-time voice agents</b> that take live calls, check availability, and book reservations through tool calls — plus <b>RAG pipelines</b> that cut hallucinations in customer-facing products.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/RaidLZ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+          Source
+        </a>
+      </div>
+    </div>
+    <div class="graph-panel">
+      <div class="graph-dots"><i></i><i></i><i></i></div>
+      <canvas id="graph"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="block" id="about">
+  <div class="wrap">
+    <p class="eyebrow rv">~/about</p>
+    <h2 class="rv">An engineer for systems that think, listen, and act.</h2>
+    <div class="about-grid">
+      <div class="rv">
+        <p>I'm an AI Engineer focused on <b>LLM and agentic systems</b>, with production experience taking models from prototype to live, customer-facing deployments.</p>
+        <p>At Quicktext I architect <b>multi-agent systems with LangGraph and the Model Context Protocol (MCP)</b> for state management and context orchestration, and build a <b>real-time hospitality voice agent on LiveKit</b> that handles natural-language calls end to end.</p>
+        <p>Before that I engineered <b>RAG pipelines</b> and ran fine-tuning and prompt-engineering experiments that measurably improved accuracy and reduced hallucinations. I took <b>1st place at the AI Night Challenge</b> with a computer-vision defect-detection system.</p>
+      </div>
+      <div class="facts rv">
+        <div class="fact"><span class="k">role</span><span class="v">AI Engineer</span></div>
+        <div class="fact"><span class="k">focus</span><span class="v">Agents · Voice · <span class="amb">RAG</span></span></div>
+        <div class="fact"><span class="k">stack</span><span class="v">LangGraph · MCP</span></div>
+        <div class="fact"><span class="k">based_in</span><span class="v">Sousse, TN</span></div>
+        <div class="fact"><span class="k">languages</span><span class="v">EN · FR · DE</span></div>
+        <div class="fact"><span class="k">studying</span><span class="v">AI Eng. '26</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="block" id="experience">
+  <div class="wrap">
+    <p class="eyebrow rv">~/experience</p>
+    <h2 class="rv">Where I've shipped.</h2>
+    <p class="sec-sub rv">Two roles at Quicktext — first proving models in research, then putting agents into production.</p>
+    <div class="tl">
+      <div class="xp rv">
+        <div class="row">
+          <h3>AI Engineer <span class="co">· Quicktext</span></h3>
+          <span class="when">Jul 2025 — Present</span>
+        </div>
+        <ul>
+          <li>Architecting and implementing advanced AI agent systems with <b>LangGraph</b> and the <b>Model Context Protocol (MCP)</b> for superior state management and context orchestration.</li>
+          <li>Experimenting with <b>multi-agent architectures</b> and agentic reasoning patterns.</li>
+          <li>Developing a high-performance hospitality <b>real-time voice agent (LiveKit)</b> that takes natural-language calls, checks live room availability, and books reservations through tool calls.</li>
+        </ul>
+      </div>
+      <div class="xp rv">
+        <div class="row">
+          <h3>Data Scientist <span class="co">· Quicktext</span></h3>
+          <span class="when">Sep 2024 — Jun 2025</span>
+        </div>
+        <ul>
+          <li>Engineered and deployed <b>Retrieval-Augmented Generation (RAG)</b> systems, enhancing LLM accuracy and mitigating hallucinations in customer-facing applications.</li>
+          <li>Executed <b>fine-tuning</b> strategies on large language models for domain-specific tasks and proprietary datasets.</li>
+          <li>Led experiments in advanced <b>prompt engineering</b> and chain-of-thought reasoning to improve model logical consistency.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <p class="eyebrow rv">~/projects</p>
+    <h2 class="rv">Selected work.</h2>
+    <p class="sec-sub rv">From a national competition win to from-scratch model internals.</p>
+    <div class="proj-grid">
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag gold">★ 1st place</span><span class="tag">Computer Vision</span></div>
+        <h3>AI-Powered Ceramic Tile Defect Detection</h3>
+        <p>Won 1st place at the 3rd edition of the AI Night Challenge (hosted by ARSII) — a vision system that detects surface defects on ceramic tiles in real time.</p>
+        <div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">Python</span></div>
+        <span class="clink dim">Competition project · ARSII</span>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag gold">Production</span><span class="tag">Voice</span></div>
+        <h3>Ultravox Voice Reservation Agent</h3>
+        <p>A native speech-to-speech agent built on the Ultravox SLM for hospitality — human-like voice interactions that manage bookings over a live audio stream.</p>
+        <div class="chips"><span class="chip">Ultravox SLM</span><span class="chip">WebSockets</span><span class="chip">FastAPI</span><span class="chip">Python</span></div>
+        <span class="clink dim">Hospitality · real-time</span>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag gold">NPM</span><span class="tag">Frontend</span></div>
+        <h3>Chatbot UI Widget</h3>
+        <p>A reusable, published chatbot interface widget shipped as an NPM package — drop-in conversational UI that integrates into external applications.</p>
+        <div class="chips"><span class="chip">React.js</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        <span class="clink dim">Published package</span>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag">Model internals</span><span class="tag">Systems</span></div>
+        <h3>microGPT</h3>
+        <p>A minimal GPT implementation written from scratch in Rust, inspired by Karpathy's microgpt.py — building transformer internals at the metal.</p>
+        <div class="chips"><span class="chip">Rust</span><span class="chip">Transformers</span></div>
+        <a class="clink" href="https://github.com/RaidLZ/microGPT" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag">ML</span><span class="tag">MLOps</span></div>
+        <h3>House-Price Prediction</h3>
+        <p>House price prediction with a Random Forest model wrapped in a simple, reproducible MLOps workflow — from notebook to a clean training pipeline.</p>
+        <div class="chips"><span class="chip">scikit-learn</span><span class="chip">Random Forest</span><span class="chip">Jupyter</span></div>
+        <a class="clink" href="https://github.com/RaidLZ/Random-Forest-House-prices-prediction" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag">Open source</span><span class="tag">MCP · Voice</span></div>
+        <h3>Working in the open</h3>
+        <p>Active with the toolchains behind my work — contributing to and tracking the MCP Python SDK / servers and the LiveKit agents framework.</p>
+        <div class="chips"><span class="chip">MCP SDK</span><span class="chip">LiveKit Agents</span></div>
+        <a class="clink" href="https://github.com/RaidLZ?tab=repositories" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+          All repositories
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="block" id="skills">
+  <div class="wrap">
+    <p class="eyebrow rv">~/skills</p>
+    <h2 class="rv">The toolkit.</h2>
+    <p class="sec-sub rv">What I reach for, grouped by where it lives in the stack.</p>
+    <div class="skills">
+      <div class="skblock rv">
+        <h3>Agentic &amp; LLM <span>// orchestration</span></h3>
+        <div class="skchips">
+          <span class="sk">LangGraph</span><span class="sk">Model Context Protocol</span><span class="sk">LangChain</span><span class="sk">RAG</span><span class="sk">Multi-agent systems</span><span class="sk">Prompt Engineering</span><span class="sk">Fine-tuning</span><span class="sk">Chain-of-Thought</span>
+        </div>
+      </div>
+      <div class="skblock rv">
+        <h3>Real-time &amp; Voice <span>// interfaces</span></h3>
+        <div class="skchips">
+          <span class="sk">LiveKit</span><span class="sk">Ultravox SLM</span><span class="sk">WebSockets</span><span class="sk">FastAPI</span><span class="sk">Tool calling</span>
+        </div>
+      </div>
+      <div class="skblock rv">
+        <h3>Languages <span>// code</span></h3>
+        <div class="skchips">
+          <span class="sk">Python</span><span class="sk">Rust</span><span class="sk">TypeScript</span><span class="sk">JavaScript</span><span class="sk">SQL</span>
+        </div>
+      </div>
+      <div class="skblock rv">
+        <h3>ML, CV &amp; Data <span>// foundations</span></h3>
+        <div class="skchips">
+          <span class="sk">OpenCV</span><span class="sk">YOLO</span><span class="sk">scikit-learn</span><span class="sk">Random Forests</span><span class="sk">React.js</span><span class="sk">Git</span><span class="sk">Oracle Cloud (OCI)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section class="block" id="education">
+  <div class="wrap">
+    <p class="eyebrow rv">~/education &amp; credentials</p>
+    <h2 class="rv">Foundations.</h2>
+    <div class="edu-grid">
+      <div class="edu rv">
+        <span class="when">2023 — 2026</span>
+        <h3>AI Engineering Degree</h3>
+        <span class="sub">École Polytechnique de Sousse</span>
+        <span class="meta">Data science · Computer vision · Python</span>
+      </div>
+      <div class="edu rv">
+        <span class="when">certification</span>
+        <h3>Data Scientist with Python</h3>
+        <span class="sub">DataCamp</span>
+        <span class="meta">Career track</span>
+      </div>
+      <div class="edu rv">
+        <span class="when">certification</span>
+        <h3>OCI AI Foundations Associate</h3>
+        <span class="sub">Oracle Cloud Infrastructure</span>
+        <span class="meta">Cloud AI services</span>
+      </div>
+      <div class="edu rv">
+        <span class="when">languages &amp; community</span>
+        <h3>EN · FR (DELF B2) · DE (ÖSD B1)</h3>
+        <span class="sub">Former Treasurer — Espita Google Club</span>
+        <span class="meta">Trilingual · leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">~/contact</p>
+    <h2 class="rv">Let's build something that thinks.</h2>
+    <p class="lede rv">Open to AI engineering roles and collaborations on agentic systems, voice AI, and RAG. The fastest way to reach me is below.</p>
+    <div class="contact-actions rv">
+      <a class="btn primary" href="mailto:lazregraed222@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/RaidLZ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+        github.com/RaidLZ
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/raed-lazreg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.2V9h3.4v1.6h.1c.5-.9 1.7-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.5V9h3.6v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="term rv">
+      <span class="p">raed@RaidLZ:~$</span> <span class="c">whoami</span><br>
+      <span class="c">&gt; AI Engineer — agents, voice, RAG. Currently @ Quicktext.</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 Raed Lazreg · designed &amp; built with intent</span>
+    <a href="#about">↑ back to top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- typing line ---------- */
+  var words = ["multi-agent systems","real-time voice agents","RAG pipelines","tool-calling agents"];
+  var el = document.getElementById('type'), caret = document.getElementById('caret');
+  if(el){
+    if(reduce){ el.textContent = "multi-agent systems · voice agents · RAG"; if(caret) caret.style.display='none'; }
+    else{
+      var wi=0, ci=0, del=false;
+      (function tick(){
+        var w = words[wi];
+        if(!del){
+          ci++; el.textContent = w.slice(0,ci);
+          if(ci===w.length){ del=true; return setTimeout(tick, 1500); }
+        } else {
+          ci--; el.textContent = w.slice(0,ci);
+          if(ci===0){ del=false; wi=(wi+1)%words.length; }
+        }
+        setTimeout(tick, del?40:75);
+      })();
+    }
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var rvs = document.querySelectorAll('.rv');
+  if(reduce || !('IntersectionObserver' in window)){
+    rvs.forEach(function(n){ n.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e,i){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    rvs.forEach(function(n){ io.observe(n); });
+  }
+
+  /* ---------- agent graph canvas ---------- */
+  var canvas = document.getElementById('graph');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W=0,H=0,dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+
+  // normalized node layout (x,y in 0..1)
+  var nodes = [
+    {x:.10,y:.50,l:"user",   r:8},
+    {x:.33,y:.50,l:"router", r:13, hub:true},
+    {x:.60,y:.20,l:"RAG",    r:9},
+    {x:.60,y:.50,l:"MCP·tools",r:9},
+    {x:.60,y:.80,l:"voice",  r:9, glow:true},
+    {x:.83,y:.50,l:"synth",  r:10},
+    {x:.96,y:.50,l:"out",    r:7}
+  ];
+  var edges = [[0,1],[1,2],[1,3],[1,4],[2,5],[3,5],[4,5],[5,6],[3,1]];
+  // per-edge phase offset for traveling tokens
+  var phase = edges.map(function(_,i){ return i*0.37 % 1; });
+
+  function resize(){
+    var rect = canvas.getBoundingClientRect();
+    W=rect.width; H=rect.height;
+    canvas.width=W*dpr; canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function px(n){ return {x:14+n.x*(W-28), y:18+n.y*(H-36)}; }
+
+  function drawNode(n,t){
+    var p=px(n);
+    // glow for voice / hub
+    if(n.glow||n.hub){
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,n.r*3.4);
+      var a = n.hub? .20 : (.12+.08*Math.sin(t*2));
+      g.addColorStop(0,"rgba(244,183,64,"+a+")"); g.addColorStop(1,"rgba(244,183,64,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,n.r*3.4,0,7); ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(p.x,p.y,n.r,0,7);
+    ctx.fillStyle="#161C25"; ctx.fill();
+    ctx.lineWidth=1.6; ctx.strokeStyle = n.hub? "#F4B740" : "rgba(244,183,64,.65)";
+    ctx.stroke();
+    if(n.hub){ ctx.beginPath(); ctx.arc(p.x,p.y,n.r-4,0,7); ctx.fillStyle="#F4B740"; ctx.fill(); }
+    // label
+    ctx.fillStyle="rgba(140,151,164,.92)";
+    ctx.font="11px ui-monospace, Menlo, Consolas, monospace";
+    ctx.textAlign="center"; ctx.textBaseline="top";
+    ctx.fillText(n.l, p.x, p.y+n.r+5);
+  }
+
+  function frame(time){
+    var t=time/1000;
+    ctx.clearRect(0,0,W,H);
+    // edges
+    edges.forEach(function(e,i){
+      var a=px(nodes[e[0]]), b=px(nodes[e[1]]);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle="rgba(140,151,164,.20)"; ctx.lineWidth=1; ctx.stroke();
+      // traveling token
+      var tt=(t*0.45 + phase[i])%1;
+      var tx=a.x+(b.x-a.x)*tt, ty=a.y+(b.y-a.y)*tt;
+      var gg=ctx.createRadialGradient(tx,ty,0,tx,ty,5);
+      gg.addColorStop(0,"rgba(244,183,64,.95)"); gg.addColorStop(1,"rgba(244,183,64,0)");
+      ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(tx,ty,5,0,7); ctx.fill();
+      ctx.fillStyle="#F4B740"; ctx.beginPath(); ctx.arc(tx,ty,1.8,0,7); ctx.fill();
+    });
+    nodes.forEach(function(n){ drawNode(n,t); });
+    if(!reduce) raf=requestAnimationFrame(frame);
+  }
+
+  var raf;
+  function start(){ resize(); if(reduce){ frame(0); } else { cancelAnimationFrame(raf); raf=requestAnimationFrame(frame); } }
+  if('ResizeObserver' in window){ new ResizeObserver(function(){ resize(); if(reduce) frame(0); }).observe(canvas); }
+  else { window.addEventListener('resize', function(){ resize(); if(reduce) frame(0); }); }
+  start();
+})();
+</script>
+</body>
+</html>
