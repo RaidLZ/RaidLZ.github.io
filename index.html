@@ -209,6 +209,13 @@
   .clink{font-family:var(--mono);font-size:.8rem;color:var(--amber);display:inline-flex;align-items:center;gap:6px;margin-top:2px}
   .clink svg{width:13px;height:13px}
   .clink.dim{color:var(--muted-2)}
+  .card.wide{grid-column:1/-1}
+  .oss{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .oss li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--ink)}
+  .oss .repo{font-family:var(--mono);font-size:.85rem;color:var(--amber)}
+  .oss .what{color:var(--muted);font-size:.92rem;flex:1;min-width:220px}
+  .oss .pr{font-family:var(--mono);font-size:.78rem;color:var(--text);border-bottom:1px solid var(--amber-line)}
+  .oss .pr:hover{color:var(--amber)}
   @media(max-width:680px){.proj-grid{grid-template-columns:1fr}}
 
   /* ---------- skills ---------- */
@@ -276,11 +283,11 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="hero-status"><span class="dot"></span> Available · AI Engineer @ Quicktext</span>
+      <span class="hero-status"><span class="dot"></span> Available · AI Engineer @ Siyadah AI</span>
       <h1>Raed<br><span class="lz">Lazreg</span></h1>
       <p class="role">AI Engineer · LLM &amp; Agentic Systems</p>
       <p class="typeline">I ship <span class="out" id="type"></span><span class="caret" id="caret"></span></p>
-      <p class="lede">I build <b>production multi-agent architectures</b> and <b>real-time voice agents</b> that take live calls, check availability, and book reservations through tool calls, plus <b>RAG pipelines</b> that cut hallucinations in customer-facing products.</p>
+      <p class="lede">I build <b>production multi-agent architectures</b> and <b>real-time voice agents</b> that take live calls, check availability, and book reservations through tool calls (cutting response latency from ~6s to ~3s), plus <b>RAG pipelines</b> that cut hallucinations in customer-facing products.</p>
       <div class="hero-cta">
         <a class="btn primary" href="#projects">View projects</a>
         <a class="btn" href="https://github.com/RaidLZ" target="_blank" rel="noopener">
@@ -304,16 +311,17 @@
     <div class="about-grid">
       <div class="rv">
         <p>I'm an AI Engineer focused on <b>LLM and agentic systems</b>, with production experience taking models from prototype to live, customer-facing deployments.</p>
-        <p>At Quicktext I architect <b>multi-agent systems with LangGraph and the Model Context Protocol (MCP)</b> for state management and context orchestration, and build a <b>real-time hospitality voice agent on LiveKit</b> that handles natural-language calls end to end.</p>
-        <p>Before that I engineered <b>RAG pipelines</b> and ran fine-tuning and prompt-engineering experiments that measurably improved accuracy and reduced hallucinations. I took <b>1st place at the AI Night Challenge</b> with a computer-vision defect-detection system.</p>
+        <p>At Siyadah AI I build <b>production-ready real-time voice agents</b> and automated conversation systems that now handle <b>80% of standard customer queries</b> on WhatsApp and Gmail, running on AWS and Railway with Docker and GitHub Actions CI/CD.</p>
+        <p>Before that, at Quicktext, I architected <b>multi-agent systems with LangGraph and the Model Context Protocol (MCP)</b> and built a <b>real-time hospitality voice agent on LiveKit</b>, cutting end-to-end response latency from <b>~6s to ~3s</b>. As a data scientist there I engineered <b>RAG pipelines</b>, fine-tuned LLMs, and built a Mistral OCR document-extraction pipeline.</p>
+        <p>I'm an <b>open-source contributor</b> to the official MCP servers repository, WrenAI and OpenWiki (LangChain), and I took <b>1st place at the AI Night Challenge</b> with a computer-vision defect-detection system.</p>
       </div>
       <div class="facts rv">
         <div class="fact"><span class="k">role</span><span class="v">AI Engineer</span></div>
         <div class="fact"><span class="k">focus</span><span class="v">Agents · Voice · <span class="amb">RAG</span></span></div>
         <div class="fact"><span class="k">stack</span><span class="v">LangGraph · MCP</span></div>
-        <div class="fact"><span class="k">based_in</span><span class="v">Sousse, TN</span></div>
+        <div class="fact"><span class="k">based_in</span><span class="v">Tunis, TN</span></div>
         <div class="fact"><span class="k">languages</span><span class="v">EN · FR · DE</span></div>
-        <div class="fact"><span class="k">studying</span><span class="v">AI Eng. '26</span></div>
+        <div class="fact"><span class="k">degree</span><span class="v">AI Eng. · 2026</span></div>
       </div>
     </div>
   </div>
@@ -324,17 +332,28 @@
   <div class="wrap">
     <p class="eyebrow rv">Experience</p>
     <h2 class="rv">Where I've shipped.</h2>
-    <p class="sec-sub rv">Two roles at Quicktext: first proving models in research, then putting agents into production.</p>
+    <p class="sec-sub rv">Three roles across two companies: proving models in research, putting agents into production, then running voice and conversation systems at scale.</p>
     <div class="tl">
       <div class="xp rv">
         <div class="row">
+          <h3>AI Engineer <span class="co">· Siyadah AI</span></h3>
+          <span class="when">Jul 2026 - Present</span>
+        </div>
+        <ul>
+          <li>Developing production-ready <b>real-time voice agents</b> and automated conversation systems for a Saudi Arabia-based company (remote).</li>
+          <li>Automated <b>80% of standard customer queries</b> on platforms including <b>WhatsApp and Gmail</b>.</li>
+          <li>Deployed and operate production voice agents and conversation services on <b>AWS and Railway</b>, using <b>Docker</b> containers and <b>CI/CD through GitHub Actions</b>.</li>
+        </ul>
+      </div>
+      <div class="xp rv">
+        <div class="row">
           <h3>AI Engineer <span class="co">· Quicktext</span></h3>
-          <span class="when">Jul 2025 - Present</span>
+          <span class="when">Jul 2025 - Jul 2026</span>
         </div>
         <ul>
           <li>Architecting and implementing advanced AI agent systems with <b>LangGraph</b> and the <b>Model Context Protocol (MCP)</b> for superior state management and context orchestration.</li>
           <li>Experimenting with <b>multi-agent architectures</b> and agentic reasoning patterns.</li>
-          <li>Developing a high-performance hospitality <b>real-time voice agent (LiveKit)</b> that takes natural-language calls, checks live room availability, and books reservations through tool calls.</li>
+          <li>Developing a high-performance hospitality <b>real-time voice agent (LiveKit)</b> that takes natural-language calls, checks live room availability, and books reservations through tool calls, cutting average end-to-end response latency from <b>~6s to ~3s</b>.</li>
         </ul>
       </div>
       <div class="xp rv">
@@ -345,6 +364,7 @@
         <ul>
           <li>Engineered and deployed <b>Retrieval-Augmented Generation (RAG)</b> systems, enhancing LLM accuracy and mitigating hallucinations in customer-facing applications.</li>
           <li>Executed <b>fine-tuning</b> strategies on large language models for domain-specific tasks and proprietary datasets.</li>
+          <li>Built a <b>document extraction pipeline</b> using <b>Mistral OCR</b> and an LLM to turn invoices, contracts and scanned PDFs into structured JSON.</li>
           <li>Led experiments in advanced <b>prompt engineering</b> and chain-of-thought reasoning to improve model logical consistency.</li>
         </ul>
       </div>
@@ -357,8 +377,30 @@
   <div class="wrap">
     <p class="eyebrow rv">Projects</p>
     <h2 class="rv">Selected work.</h2>
-    <p class="sec-sub rv">From a national competition win to from-scratch model internals.</p>
+    <p class="sec-sub rv">Merged open-source contributions, GraphRAG over SEC filings, a national competition win, and from-scratch model internals.</p>
     <div class="proj-grid">
+
+      <div class="card wide rv">
+        <div class="ctop"><span class="tag gold">Open source · merged</span><span class="tag">MCP · GenBI · Agents</span></div>
+        <h3>Working in the open</h3>
+        <p>Merged pull requests to the tools behind my work, including the official Model Context Protocol reference-servers repository (87k+ GitHub stars).</p>
+        <ul class="oss">
+          <li><span class="repo">modelcontextprotocol/servers</span><span class="what">feat(memory): expose the knowledge graph as an MCP Resource</span><a class="pr" href="https://github.com/modelcontextprotocol/servers/pull/3323" target="_blank" rel="noopener">PR #3323 ↗</a></li>
+          <li><span class="repo">Canner/WrenAI</span><span class="what">fix(clickhouse): reconcile the default port when secure is toggled</span><a class="pr" href="https://github.com/Canner/WrenAI/pull/2426" target="_blank" rel="noopener">PR #2426 ↗</a></li>
+          <li><span class="repo">langchain-ai/openwiki</span><span class="what">fix: handle trailing requests while the OAuth callback server is closing</span><a class="pr" href="https://github.com/langchain-ai/openwiki/pull/311" target="_blank" rel="noopener">PR #311 ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="card rv">
+        <div class="ctop"><span class="tag gold">GraphRAG</span><span class="tag">Retrieval</span></div>
+        <h3>10-K-Intelligence</h3>
+        <p>A hybrid retrieval system over SEC 10-K filings that combines Qdrant vector search with a Neo4j knowledge graph (GraphRAG) and a Corrective-RAG pipeline for cited, multi-hop answers. RAGAS evaluation runs in CI on every change.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Qdrant</span><span class="chip">Neo4j</span><span class="chip">RAGAS</span><span class="chip">GitHub Actions</span></div>
+        <a class="clink" href="https://github.com/RaidLZ/10-K-Intelligence" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
+          View on GitHub
+        </a>
+      </div>
 
       <div class="card rv">
         <div class="ctop"><span class="tag gold">★ 1st place</span><span class="tag">Computer Vision</span></div>
@@ -381,7 +423,7 @@
         <h3>Chatbot UI Widget</h3>
         <p>A reusable, published chatbot interface widget shipped as an NPM package: a drop-in conversational UI that integrates into external applications.</p>
         <div class="chips"><span class="chip">React.js</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
-        <span class="clink dim">Published package</span>
+        <a class="clink" href="https://www.npmjs.com/package/chatbot-widget-ui" target="_blank" rel="noopener">View on npm ↗</a>
       </div>
 
       <div class="card rv">
@@ -406,17 +448,6 @@
         </a>
       </div>
 
-      <div class="card rv">
-        <div class="ctop"><span class="tag">Open source</span><span class="tag">MCP · Voice</span></div>
-        <h3>Working in the open</h3>
-        <p>Active with the toolchains behind my work, contributing to and tracking the MCP Python SDK / servers and the LiveKit agents framework.</p>
-        <div class="chips"><span class="chip">MCP SDK</span><span class="chip">LiveKit Agents</span></div>
-        <a class="clink" href="https://github.com/RaidLZ?tab=repositories" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12C23.5 5.6 18.4.5 12 .5z"/></svg>
-          All repositories
-        </a>
-      </div>
-
     </div>
   </div>
 </section>
@@ -431,25 +462,37 @@
       <div class="skblock rv">
         <h3>Agentic &amp; LLM <span>// orchestration</span></h3>
         <div class="skchips">
-          <span class="sk">LangGraph</span><span class="sk">Model Context Protocol</span><span class="sk">LangChain</span><span class="sk">RAG</span><span class="sk">Multi-agent systems</span><span class="sk">Prompt Engineering</span><span class="sk">Fine-tuning</span><span class="sk">Chain-of-Thought</span>
+          <span class="sk">LangGraph</span><span class="sk">Model Context Protocol</span><span class="sk">LangChain</span><span class="sk">RAG</span><span class="sk">Multi-agent systems</span><span class="sk">Corrective RAG</span><span class="sk">Agentic workflows</span><span class="sk">Prompt Engineering</span><span class="sk">Fine-tuning</span><span class="sk">Chain-of-Thought</span>
         </div>
       </div>
       <div class="skblock rv">
         <h3>Real-time &amp; Voice <span>// interfaces</span></h3>
         <div class="skchips">
-          <span class="sk">LiveKit</span><span class="sk">Ultravox SLM</span><span class="sk">WebSockets</span><span class="sk">FastAPI</span><span class="sk">Tool calling</span>
+          <span class="sk">LiveKit</span><span class="sk">Ultravox SLM</span><span class="sk">WebSockets</span><span class="sk">FastAPI</span><span class="sk">Tool calling</span><span class="sk">Speech-to-speech</span>
         </div>
       </div>
       <div class="skblock rv">
-        <h3>Languages <span>// code</span></h3>
+        <h3>Languages &amp; backend <span>// code</span></h3>
         <div class="skchips">
-          <span class="sk">Python</span><span class="sk">Rust</span><span class="sk">TypeScript</span><span class="sk">JavaScript</span><span class="sk">SQL</span>
+          <span class="sk">Python</span><span class="sk">Rust</span><span class="sk">TypeScript</span><span class="sk">JavaScript</span><span class="sk">SQL</span><span class="sk">FastAPI</span><span class="sk">REST APIs</span>
         </div>
       </div>
       <div class="skblock rv">
         <h3>ML, CV &amp; Data <span>// foundations</span></h3>
         <div class="skchips">
-          <span class="sk">OpenCV</span><span class="sk">YOLO</span><span class="sk">scikit-learn</span><span class="sk">Random Forests</span><span class="sk">React.js</span><span class="sk">Git</span><span class="sk">Oracle Cloud (OCI)</span>
+          <span class="sk">OpenCV</span><span class="sk">YOLO</span><span class="sk">scikit-learn</span><span class="sk">Random Forests</span><span class="sk">NLP</span>
+        </div>
+      </div>
+      <div class="skblock rv">
+        <h3>Retrieval &amp; data <span>// knowledge</span></h3>
+        <div class="skchips">
+          <span class="sk">Qdrant</span><span class="sk">Neo4j</span><span class="sk">GraphRAG</span><span class="sk">Hybrid retrieval</span><span class="sk">Embeddings</span><span class="sk">Mistral OCR</span><span class="sk">Document extraction</span>
+        </div>
+      </div>
+      <div class="skblock rv">
+        <h3>Development &amp; delivery <span>// shipping</span></h3>
+        <div class="skchips">
+          <span class="sk">Git</span><span class="sk">Docker</span><span class="sk">GitHub Actions</span><span class="sk">AWS</span><span class="sk">Railway</span><span class="sk">MLflow</span><span class="sk">Microsoft Foundry</span><span class="sk">Oracle Cloud (OCI)</span><span class="sk">React.js</span>
         </div>
       </div>
     </div>
@@ -509,7 +552,7 @@
     </div>
     <div class="term rv">
       <span class="p">//</span> <span class="c">AI Engineer focused on agents, voice, and RAG.</span><br>
-      <span class="c">Currently building at Quicktext.</span>
+      <span class="c">Currently building at Siyadah AI.</span>
     </div>
   </div>
 </section>
